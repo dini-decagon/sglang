@@ -2,6 +2,8 @@
 
 Engineering design notes capturing high-impact optimization opportunities for `Inkling-2` serving in SGLang on NVIDIA Blackwell (`SM100`, `4x B200` / `4x B300`, `TP4` / `EP4`), audited against `sgl-project/sglang` `main` at commit `0103c5ed1a` (`0103c5ed1ac25c24fd8507c853c458c278a78306`).
 
+> **Looking for the high-level PR overview & live status?** See [00a — Inkling-2 PR Summary & Current Status](./00a-pr-summary-and-status.md) (`14` PRs: `1` merged, `13` open and `MERGEABLE`).
+
 ---
 
 ## Serving Regime & Profile Baseline
@@ -58,13 +60,16 @@ In Blackwell `TP4` / `EP4` serving with speculative decoding (`DSPARK`):
 - https://github.com/sgl-project/sglang/pull/51888 — Small routed NVFP4 GEMM tile (`token_tile = 32` for `max_expert_rows <= 32`).
 - https://github.com/sgl-project/sglang/pull/52630 — Replaced `__fdiv_rn` with `rcp_nr_ftz` in `routed_quant.cuh`.
 
+### Merged PRs From This Fork
+
+- https://github.com/sgl-project/sglang/pull/57623 — Filter format-specific `extra_config` keys on draft `load_format` override (`merged 2026-12-23`).
+
 ### Open PRs From This Fork
 
 - https://github.com/sgl-project/sglang/pull/57575 — Wire FA4 draft metadata glue graph for DSpark.
 - https://github.com/sgl-project/sglang/pull/57576 — Enable disaggregated P/D serving for Inkling2 MTP.
 - https://github.com/sgl-project/sglang/pull/57577 — Gate MegaMoE decode and verify dispatch on batch size.
-- https://github.com/sgl-project/sglang/pull/57622 — Persist CuTeDSL kernels in `SGLANG_CUTE_AOT_CACHE_DIR`.
-- https://github.com/sgl-project/sglang/pull/57623 — Filter format-specific `extra_config` keys on draft `load_format` override.
+- https://github.com/sgl-project/sglang/pull/57622 — Persist CuTeDSL kernels in `SGLANG_CUTE_AOT_CACHE_DIR` (`CI green 122/122`).
 - https://github.com/sgl-project/sglang/pull/59242 — Per-precision MegaMoE token threshold (`MXFP8` vs `NVFP4`).
 - https://github.com/sgl-project/sglang/pull/59243 — Enable 3-slice `qkvr` prefill on CUDA and torch BF16 backend.
 - https://github.com/sgl-project/sglang/pull/60793 — Direct per-block lookup and `uint64` packing in multi-type conv scatter.
