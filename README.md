@@ -36,6 +36,7 @@ In Blackwell `TP4` / `EP4` serving with speculative decoding (`DSPARK`):
 | 3 | [03 — Small-Batch CUDA `gate_sink` & Verify Attention Flags](./03-small-batch-cuda-gate-sink-and-verify-attn.md) | `5.2%` (+ `8.3%` AR check) | 1 PR (multi-CTA vectorized `gate_sink.cuh` + `GATE_SINK_CUDA_MIN_ROWS = 1`) + 2 zero-code flag A/Bs | Low |
 | 4 | [04 — Fused CUDA `route_topk` + `route_metadata`](./04-fused-cuda-route-topk-metadata.md) | `~3%–5%` | 1 PR (SM100 fused routing kernel for `tokens <= 64` with EP slicing and 128-row schedule) | Low-Medium |
 | 5 | [05 — Hybrid Prefix-Cache Checkpoints & Host-Idle Triage](./05-serving-prefix-checkpoints-and-host-idle.md) | Serving capacity / host wall time | Serving investigation + prefix-cache checkpoint wiring for `ShortConvolution` pools | Medium |
+| 6 | [06 — Post-Stack 4x B200 Profile & Next Optimization Targets](./06-post-stack-b200-profile-and-next-targets.md) | `7.3%–15%` remaining exposed GPU time | Post-stack trace breakdown + future targets (router, `AttnResFwdKernel`, `sconv`, `gate_sink`) | Low-Medium |
 
 ---
 
@@ -67,6 +68,12 @@ In Blackwell `TP4` / `EP4` serving with speculative decoding (`DSPARK`):
 - https://github.com/sgl-project/sglang/pull/59242 — Per-precision MegaMoE token threshold (`MXFP8` vs `NVFP4`).
 - https://github.com/sgl-project/sglang/pull/59243 — Enable 3-slice `qkvr` prefill on CUDA and torch BF16 backend.
 - https://github.com/sgl-project/sglang/pull/60793 — Direct per-block lookup and `uint64` packing in multi-type conv scatter.
+- https://github.com/sgl-project/sglang/pull/60974 — Fuse EP `routed_partial` with Lamport push all-reduce (Note 02).
+- https://github.com/sgl-project/sglang/pull/60978 — Capability-based non-multicast and non-symm-mem collective fallbacks.
+- https://github.com/sgl-project/sglang/pull/60981 — Optimize routed NVFP4 and MXFP8 quantize kernels (Note 01 Part A).
+- https://github.com/sgl-project/sglang/pull/60986 — Per-request targeted prefix checkpoint hints for hybrid cache (Note 05 Part A).
+- https://github.com/sgl-project/sglang/pull/60995 — 2CTA cluster, 64-row tile, L2 hints, and fused scale+BF16 epilogue for grouped NVFP4 GEMM (Note 01 Part B).
+- https://github.com/sgl-project/sglang/pull/61018 — SM100 CuTeDSL persistent grouped MXFP8 GEMM (Note 06 #1).
 
 ### Other Open Upstream PRs (Do Not Duplicate)
 
